@@ -1,0 +1,17 @@
+<launch>
+  <!-- 加载 URDF 到参数服务器 -->
+  <param name="robot_description" textfile="$(find YZM_robot_description)/urdf/simple_robot.urdf" />
+
+  <!-- ✅ 新增：关节状态发布器（修复轮子不显示的核心！） -->
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+  
+  <!-- 发布机器人状态 -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+
+  <!-- 发布 base_footprint 到 base_link 的静态 TF -->
+  <node name="static_tf_pub" pkg="tf2_ros" type="static_transform_publisher" 
+        args="0 0 0 0 0 0 base_footprint base_link" />
+
+  <!-- 启动 RViz -->
+  <node name="rviz" pkg="rviz" type="rviz" />
+</launch>
